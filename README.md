@@ -373,3 +373,4 @@ This is a demonstration application for educational purposes.
 ---
 
 **Built with security and compliance in mind, but professional review required for production use.**
+# medical-charting-app
