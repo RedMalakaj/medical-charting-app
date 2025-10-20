@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Medical Charting System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin-styles.css">
+</head>
+<body>
+    <div id="admin-app">
+        <!-- Admin Dashboard -->
+        <nav class="navbar">
+            <div class="navbar-content">
+                <h2>Admin Dashboard</h2>
+                <div class="user-info">
+                    <span id="admin-user-name"></span>
+                    <button id="admin-logout-btn" class="btn btn-secondary">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="admin-container">
+            <!-- Sidebar Navigation -->
+            <aside class="admin-sidebar">
+                <nav class="admin-nav">
+                    <a href="#" class="admin-nav-item active" data-section="dashboard">
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="admin-nav-item" data-section="charts">
+                        <span>Patient Charts</span>
+                    </a>
+                    <a href="#" class="admin-nav-item" data-section="users">
+                        <span>Users</span>
+                    </a>
+                    <a href="#" class="admin-nav-item" data-section="audit-logs">
+                        <span>Audit Logs</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="admin-main">
+                <!-- Dashboard Section -->
+                <div id="dashboard-section" class="admin-section active">
+                    <h2>Dashboard Overview</h2>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total Users</h3>
+                            <p class="stat-value" id="stat-total-users">-</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Charts Completed</h3>
+                            <p class="stat-value" id="stat-total-charts">-</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Tokens Generated</h3>
+                            <p class="stat-value" id="stat-total-tokens">-</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Audit Events</h3>
+                            <p class="stat-value" id="stat-total-events">-</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Recent Activity</h3>
+                        <div id="recent-activity">
+                            <p class="loading">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div id="charts-section" class="admin-section">
+                    <h2>Patient Charts</h2>
+
+                    <div class="card">
+                        <div class="search-bar">
+                            <input type="text" id="charts-search" placeholder="Search by patient name, MRN, or token...">
+                        </div>
+
+                        <div class="table-container">
+                            <table id="charts-table">
+                                <thead>
+                                    <tr>
+                                        <th>Patient Name</th>
+                                        <th>MRN</th>
+                                        <th>Visit Date</th>
+                                        <th>Completed Date</th>
+                                        <th>Provider</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="charts-tbody">
+                                    <tr><td colspan="6" class="loading">Loading charts...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Section -->
+                <div id="users-section" class="admin-section">
+                    <div class="section-header">
+                        <h2>User Management</h2>
+                        <button id="add-user-btn" class="btn btn-primary">Add New User</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="search-bar">
+                            <input type="text" id="users-search" placeholder="Search by name or email...">
+                        </div>
+
+                        <div class="table-container">
+                            <table id="users-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>NPI</th>
+                                        <th>Role</th>
+                                        <th>Created Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="users-tbody">
+                                    <tr><td colspan="5" class="loading">Loading users...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Audit Logs Section -->
+                <div id="audit-logs-section" class="admin-section">
+                    <h2>Audit Logs</h2>
+
+                    <div class="card">
+                        <div class="filter-bar">
+                            <select id="action-filter">
+                                <option value="">All Actions</option>
+                                <option value="LOGIN_SUCCESS">Login Success</option>
+                                <option value="LOGIN_FAILED">Login Failed</option>
+                                <option value="LOGOUT">Logout</option>
+                                <option value="TOKEN_GENERATED">Token Generated</option>
+                                <option value="TOKEN_VALIDATED">Token Validated</option>
+                                <option value="CHART_SAVED">Chart Saved</option>
+                                <option value="ADMIN_VIEWED_CHARTS_LIST">Admin Viewed Charts</option>
+                                <option value="ADMIN_VIEWED_CHART">Admin Viewed Chart</option>
+                            </select>
+
+                            <input type="text" id="logs-search" placeholder="Search by user ID...">
+
+                            <button id="refresh-logs-btn" class="btn btn-small btn-secondary">Refresh</button>
+                        </div>
+
+                        <div class="table-container">
+                            <table id="logs-table">
+                                <thead>
+                                    <tr>
+                                        <th>Timestamp</th>
+                                        <th>User ID</th>
+                                        <th>Action</th>
+                                        <th>IP Address</th>
+                                        <th>Details</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="logs-tbody">
+                                    <tr><td colspan="5" class="loading">Loading audit logs...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="pagination">
+                            <button id="prev-page" class="btn btn-small btn-secondary" disabled>Previous</button>
+                            <span id="page-info">Page 1</span>
+                            <button id="next-page" class="btn btn-small btn-secondary">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Chart Detail Modal -->
+    <div id="chart-detail-modal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2>Chart Details</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="chart-detail-content">
+                <p class="loading">Loading chart...</p>
+            </div>
+            <div class="modal-footer">
+                <button id="print-chart-btn" class="btn btn-secondary">Print</button>
+                <button class="close-modal btn btn-primary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create User Modal -->
+    <div id="create-user-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New User</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="create-user-form">
+                    <div class="form-group">
+                        <label for="new-user-name">Full Name *</label>
+                        <input type="text" id="new-user-name" required placeholder="Dr. Jane Smith">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="new-user-email">Email Address *</label>
+                        <input type="email" id="new-user-email" required placeholder="jane.smith@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="new-user-npi">NPI Number *</label>
+                        <input type="text" id="new-user-npi" required placeholder="1234567890" maxlength="10">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="new-user-role">Role *</label>
+                        <select id="new-user-role" required>
+                            <option value="provider">Provider</option>
+                            <option value="admin">Administrator</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="new-user-password">Password *</label>
+                        <input type="password" id="new-user-password" required minlength="12"
+                               placeholder="Minimum 12 characters">
+                        <small class="form-hint">Must contain uppercase, lowercase, number, and special character</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="new-user-password-confirm">Confirm Password *</label>
+                        <input type="password" id="new-user-password-confirm" required minlength="12"
+                               placeholder="Re-enter password">
+                    </div>
+
+                    <div id="create-user-error" class="error-message"></div>
+                    <div id="create-user-success" class="success-message"></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="close-modal btn btn-secondary">Cancel</button>
+                <button id="create-user-submit" class="btn btn-primary">Create User</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

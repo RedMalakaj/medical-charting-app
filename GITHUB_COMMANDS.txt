@@ -1,0 +1,126 @@
+# Quick GitHub Upload Commands
+# Copy and paste these commands one at a time
+
+# ============================================
+# STEP 1: Install Git (if not installed)
+# ============================================
+# Check if Git is installed:
+git --version
+
+# If not installed, download from: https://git-scm.com/download/win
+# Or use: winget install Git.Git
+
+
+# ============================================
+# STEP 2: Configure Git (one-time setup)
+# ============================================
+# Replace "Your Name" and "your.email@example.com" with your info
+
+git config --global user.name "Your Name"
+git config --global user.email "your.email@example.com"
+
+
+# ============================================
+# STEP 3: Navigate to Project Directory
+# ============================================
+cd C:\Users\Admin\medical-charting-app
+
+
+# ============================================
+# STEP 4: Create .gitignore (if not exists)
+# ============================================
+# This prevents uploading sensitive files
+
+echo node_modules/ > .gitignore
+echo .env >> .gitignore
+echo *.log >> .gitignore
+echo .DS_Store >> .gitignore
+echo Thumbs.db >> .gitignore
+
+
+# ============================================
+# STEP 5: Initialize Git
+# ============================================
+git init
+
+
+# ============================================
+# STEP 6: Add Files
+# ============================================
+git add .
+
+
+# ============================================
+# STEP 7: Create First Commit
+# ============================================
+git commit -m "Initial commit: Medical Charting Application"
+
+
+# ============================================
+# STEP 8: Create GitHub Repository
+# ============================================
+# 1. Go to: https://github.com/new
+# 2. Repository name: medical-charting-app
+# 3. Description: HIPAA-compliant medical charting with speech-to-text
+# 4. Public or Private: Choose Public (for deployment)
+# 5. DO NOT check "Add README" or "Add .gitignore"
+# 6. Click "Create repository"
+
+
+# ============================================
+# STEP 9: Connect to GitHub
+# ============================================
+# Replace YOUR_USERNAME with your GitHub username
+
+git remote add origin https://github.com/YOUR_USERNAME/medical-charting-app.git
+
+
+# ============================================
+# STEP 10: Rename Branch to Main
+# ============================================
+git branch -M main
+
+
+# ============================================
+# STEP 11: Push to GitHub
+# ============================================
+git push -u origin main
+
+# You'll be asked to authenticate:
+# - Use your GitHub username
+# - For password, use a Personal Access Token (see below)
+
+
+# ============================================
+# CREATE PERSONAL ACCESS TOKEN (if needed)
+# ============================================
+# 1. Go to: https://github.com/settings/tokens
+# 2. Click "Generate new token (classic)"
+# 3. Name: "Medical Charting App"
+# 4. Check: "repo" (full control)
+# 5. Click "Generate token"
+# 6. COPY THE TOKEN (you won't see it again!)
+# 7. Use this token as your password when pushing
+
+
+# ============================================
+# VERIFY UPLOAD
+# ============================================
+# Go to: https://github.com/YOUR_USERNAME/medical-charting-app
+# You should see all your files!
+
+
+# ============================================
+# FUTURE UPDATES (when you make changes)
+# ============================================
+git add .
+git commit -m "Description of changes"
+git push
+
+
+# ============================================
+# DONE! 🎉
+# ============================================
+# Your project is now on GitHub!
+# Next: Deploy to Railway, Heroku, or DigitalOcean
+# See: QUICK_DEPLOY.md for deployment instructions

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Charting Application - HIPAA Compliant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen active">
+            <div class="container">
+                <div class="card">
+                    <h1>Medical Charting System</h1>
+                    <p class="subtitle">HIPAA Compliant Documentation</p>
+
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="username">Username (Email)</label>
+                            <input type="email" id="username" required autocomplete="username">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" required autocomplete="current-password">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Login</button>
+                        <div id="login-error" class="error-message"></div>
+                    </form>
+
+                    <div class="info-box">
+                        <p><strong>Demo Credentials:</strong></p>
+                        <p>Email: demo@example.com</p>
+                        <p>Password: DemoPassword123!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <div id="dashboard-screen" class="screen">
+            <nav class="navbar">
+                <div class="navbar-content">
+                    <h2>Medical Charting System</h2>
+                    <div class="user-info">
+                        <span id="user-name"></span>
+                        <button id="logout-btn" class="btn btn-secondary">Logout</button>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="container">
+                <div class="dashboard-header">
+                    <h3>Patient Documentation</h3>
+                    <div class="action-buttons">
+                        <button id="new-chart-btn" class="btn btn-primary">New Chart</button>
+                        <button id="generate-token-btn" class="btn btn-accent">Generate Patient Token</button>
+                    </div>
+                </div>
+
+                <!-- Token Display -->
+                <div id="token-display" class="card" style="display: none;">
+                    <h4>Patient Token Generated</h4>
+                    <div class="token-box">
+                        <code id="token-value"></code>
+                        <button id="copy-token-btn" class="btn btn-small">Copy</button>
+                    </div>
+                    <p class="info-text">This token is valid for 24 hours. Share it securely with the patient.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charting Screen -->
+        <div id="charting-screen" class="screen">
+            <nav class="navbar">
+                <div class="navbar-content">
+                    <h2>SOAP Documentation</h2>
+                    <div class="user-info">
+                        <span id="chart-user-name"></span>
+                        <button id="back-to-dashboard-btn" class="btn btn-secondary">Back to Dashboard</button>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="container">
+                <!-- Patient Token Validation -->
+                <div id="token-validation" class="card">
+                    <h3>Patient Identification</h3>
+                    <form id="token-form">
+                        <div class="form-group">
+                            <label for="patient-token">Patient Token</label>
+                            <input type="text" id="patient-token" required placeholder="Enter patient token">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Validate Token</button>
+                        <div id="token-error" class="error-message"></div>
+                    </form>
+                </div>
+
+                <!-- SOAP Form -->
+                <div id="soap-form-container" style="display: none;">
+                    <div class="language-selector">
+                        <label>Documentation Language:</label>
+                        <select id="language-select">
+                            <option value="en">English</option>
+                            <option value="es">Spanish (Español)</option>
+                            <option value="both">Both (English & Spanish)</option>
+                        </select>
+                    </div>
+
+                    <form id="soap-form">
+                        <!-- Patient Information -->
+                        <div class="card">
+                            <h3 data-en="Patient Information" data-es="Información del Paciente">Patient Information</h3>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label data-en="Patient Name" data-es="Nombre del Paciente">Patient Name</label>
+                                    <input type="text" id="patient-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label data-en="Date of Birth" data-es="Fecha de Nacimiento">Date of Birth</label>
+                                    <input type="date" id="dob" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label data-en="Medical Record Number" data-es="Número de Historia Clínica">Medical Record Number</label>
+                                    <input type="text" id="mrn" required>
+                                </div>
+                                <div class="form-group">
+                                    <label data-en="Date of Visit" data-es="Fecha de Visita">Date of Visit</label>
+                                    <input type="date" id="visit-date" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- S - Subjective -->
+                        <div class="card">
+                            <h3 data-en="S - SUBJECTIVE" data-es="S - SUBJETIVO">S - SUBJECTIVE</h3>
+
+                            <div class="form-group speech-enabled">
+                                <label data-en="Chief Complaint" data-es="Motivo de Consulta">Chief Complaint</label>
+                                <div class="input-with-speech">
+                                    <textarea id="chief-complaint" rows="2"></textarea>
+                                    <button type="button" class="btn-speech" data-target="chief-complaint">🎤</button>
+                                </div>
+                            </div>
+
+                            <div class="form-group speech-enabled">
+                                <label data-en="History of Present Illness" data-es="Historia de Enfermedad Actual">History of Present Illness</label>
+                                <div class="input-with-speech">
+                                    <textarea id="hpi" rows="6"></textarea>
+                                    <button type="button" class="btn-speech" data-target="hpi">🎤</button>
+                                </div>
+                            </div>
+
+                            <div class="form-group speech-enabled">
+                                <label data-en="Review of Systems" data-es="Revisión por Sistemas">Review of Systems</label>
+                                <div class="input-with-speech">
+                                    <textarea id="ros" rows="4"></textarea>
+                                    <button type="button" class="btn-speech" data-target="ros">🎤</button>
+                                </div>
+                            </div>
+
+                            <div class="form-group speech-enabled">
+                                <label data-en="Past Medical History" data-es="Antecedentes Médicos">Past Medical History</label>
+                                <div class="input-with-speech">
+                                    <textarea id="pmh" rows="3"></textarea>
+                                    <button type="button" class="btn-speech" data-target="pmh">🎤</button>
+                                </div>
+                            </div>
+
+                            <div class="form-group speech-enabled">
+                                <label data-en="Medications" data-es="Medicamentos">Medications</label>
+                                <div class="input-with-speech">
+                                    <textarea id="medications" rows="3"></textarea>
+                                    <button type="button" class="btn-speech" data-target="medications">🎤</button>
+                                </div>
+                            </div>
+
+                            <div class="form-group speech-enabled">
+                                <label data-en="Allergies" data-es="Alergias">Allergies</label>
+                                <div class="input-with-speech">
+                                    <textarea id="allergies" rows="2"></textarea>
+                                    <button type="button" class="btn-speech" data-target="allergies">🎤</button>
+                                </div>
+                            </div>
+
+                            <div class="form-group speech-enabled">
+                                <label data-en="Social History" data-es="Historia Social">Social History</label>
+                                <div class="input-with-speech">
+                                    <textarea id="social-history" rows="2"></textarea>
+                                    <button type="button" class="btn-speech" data-target="social-history">🎤</button>
+                                </div>
+                            </div>
+
+                            <div class="form-group speech-enabled">
+                                <label data-en="Family History" data-es="Historia Familiar">Family History</label>
+                                <div class="input-with-speech">
+                                    <textarea id="family-history" rows="2"></textarea>
+                                    <button type="button" class="btn-speech" data-target="family-history">🎤</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- O - Objective -->
+                        <div class="card">
+                            <h3 data-en="O - OBJECTIVE" data-es="O - OBJETIVO">O - OBJECTIVE</h3>
+
+                            <h4 data-en="Vital Signs" data-es="Signos Vitales">Vital Signs</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label data-en="Blood Pressure" data-es="Presión Arterial">Blood Pressure (mmHg)</label>
+                                    <input type="text" id="bp" placeholder="120/80">
+                                </div>
+                                <div class="form-group">
+                                    <label data-en="Heart Rate" data-es="Frecuencia Cardíaca">Heart Rate (bpm)</label>
+                                    <input type="text" id="hr" placeholder="72">
+                                </div>
+                                <div class="form-group">
+                                    <label data-en="Respiratory Rate" data-es="Frecuencia Respiratoria">Respiratory Rate (/min)</label>
+                                    <input type="text" id="rr" placeholder="16">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label data-en="Temperature" data-es="Temperatura">Temperature (°F)</label>
+                                    <input type="text" id="temp" placeholder="98.6">
+                                </div>
+                                <div class="form-group">
+                                    <label data-en="SpO2" data-es="SpO2">SpO2 (%)</label>
+                                    <input type="text" id="spo2" placeholder="98">
+                                </div>
+                                <div class="form-group">
+                                    <label data-en="Weight" data-es="Peso">Weight (lbs)</label>
+                                    <input type="text" id="weight" placeholder="150">
+                                </div>
+                            </div>
+
+                            <div class="form-group speech-enabled">
+                                <label data-en="Physical Examination" data-es="Examen Físico">Physical Examination</label>
+                                <div class="input-with-speech">
+                                    <textarea id="physical-exam" rows="10"></textarea>
+                                    <button type="button" class="btn-speech" data-target="physical-exam">🎤</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- A - Assessment -->
+                        <div class="card">
+                            <h3 data-en="A - ASSESSMENT" data-es="A - EVALUACIÓN">A - ASSESSMENT</h3>
+
+                            <div class="form-group speech-enabled">
+                                <label data-en="Primary Diagnosis" data-es="Diagnóstico Principal">Primary Diagnosis</label>
+                                <div class="input-with-speech">
+                                    <textarea id="primary-diagnosis" rows="2"></textarea>
+                                    <button type="button" class="btn-speech" data-target="primary-diagnosis">🎤</button>
+                                </div>
+                            </div>
+
+                            <div class="form-group speech-enabled">
+                                <label data-en="Differential Diagnoses" data-es="Diagnósticos Diferenciales">Differential Diagnoses</label>
+                                <div class="input-with-speech">
+                                    <textarea id="differential" rows="3"></textarea>
+                                    <button type="button" class="btn-speech" data-target="differential">🎤</button>
+                                </div>
+                            </div>
+
+                            <div class="form-group speech-enabled">
+                                <label data-en="Assessment Notes" data-es="Notas de Evaluación">Assessment Notes</label>
+                                <div class="input-with-speech">
+                                    <textarea id="assessment-notes" rows="4"></textarea>
+                                    <button type="button" class="btn-speech" data-target="assessment-notes">🎤</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- P - Plan -->
+                        <div class="card">
+                            <h3 data-en="P - PLAN" data-es="P - PLAN">P - PLAN</h3>
+
+                            <div class="form-group speech-enabled">
+                                <label data-en="Diagnostics/Labs" data-es="Diagnósticos/Laboratorios">Diagnostics/Labs</label>
+                                <div class="input-with-speech">
+                                    <textarea id="diagnostics" rows="3"></textarea>
+                                    <button type="button" class="btn-speech" data-target="diagnostics">🎤</button>
+                                </div>
+                            </div>
+
+                            <div class="form-group speech-enabled">
+                                <label data-en="Treatment Plan" data-es="Plan de Tratamiento">Treatment Plan</label>
+                                <div class="input-with-speech">
+                                    <textarea id="treatment" rows="4"></textarea>
+                                    <button type="button" class="btn-speech" data-target="treatment">🎤</button>
+                                </div>
+                            </div>
+
+                            <div class="form-group speech-enabled">
+                                <label data-en="Patient Education" data-es="Educación al Paciente">Patient Education</label>
+                                <div class="input-with-speech">
+                                    <textarea id="education" rows="3"></textarea>
+                                    <button type="button" class="btn-speech" data-target="education">🎤</button>
+                                </div>
+                            </div>
+
+                            <div class="form-group speech-enabled">
+                                <label data-en="Follow-up" data-es="Seguimiento">Follow-up</label>
+                                <div class="input-with-speech">
+                                    <textarea id="followup" rows="3"></textarea>
+                                    <button type="button" class="btn-speech" data-target="followup">🎤</button>
+                                </div>
+                            </div>
+
+                            <div class="form-group speech-enabled">
+                                <label data-en="Prescriptions" data-es="Recetas">Prescriptions</label>
+                                <div class="input-with-speech">
+                                    <textarea id="prescriptions" rows="3"></textarea>
+                                    <button type="button" class="btn-speech" data-target="prescriptions">🎤</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Provider Signature -->
+                        <div class="card">
+                            <h4 data-en="Provider Information" data-es="Información del Proveedor">Provider Information</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label data-en="Provider Name" data-es="Nombre del Proveedor">Provider Name</label>
+                                    <input type="text" id="provider-name" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label data-en="NPI Number" data-es="Número NPI">NPI Number</label>
+                                    <input type="text" id="provider-npi" readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" id="preview-btn" class="btn btn-secondary">Preview</button>
+                            <button type="submit" class="btn btn-primary">Save Chart</button>
+                        </div>
+
+                        <div id="save-error" class="error-message"></div>
+                        <div id="save-success" class="success-message"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preview Modal -->
+        <div id="preview-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Chart Preview</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body" id="preview-content"></div>
+                <div class="modal-footer">
+                    <button id="print-btn" class="btn btn-secondary">Print</button>
+                    <button class="close-modal btn btn-primary">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Speech recognition status indicator -->
+    <div id="speech-indicator" class="speech-indicator">
+        <span class="pulse"></span>
+        <span data-en="Listening..." data-es="Escuchando...">Listening...</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
