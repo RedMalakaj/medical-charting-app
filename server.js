@@ -46,9 +46,10 @@ app.use(session({
     secure: process.env.NODE_ENV === 'production', // HTTPS only in production
     httpOnly: true,
     maxAge: parseInt(process.env.SESSION_MAX_AGE) || 1800000, // 30 minutes
-    sameSite: 'strict'
+    sameSite: process.env.NODE_ENV === 'production' ? 'lax' : 'strict'
   },
-  name: 'sessionId' // Hide default session cookie name
+  name: 'sessionId', // Hide default session cookie name
+  proxy: process.env.NODE_ENV === 'production' // Trust Railway proxy
 }));
 
 // HIPAA Compliance: Rate limiting to prevent brute force attacks
@@ -109,6 +110,13 @@ function validatePassword(password) {
 
 // Authentication middleware
 function requireAuth(req, res, next) {
+  console.log('[AUTH] Session check:', {
+    hasSession: !!req.session,
+    hasUserId: !!req.session?.userId,
+    lastActivity: req.session?.lastActivity,
+    sessionId: req.sessionID
+  });
+
   if (!req.session.userId) {
     return res.status(401).json({ error: 'Authentication required' });
   }
@@ -119,6 +127,7 @@ function requireAuth(req, res, next) {
 
   // Only check timeout if lastActivity was previously set
   if (lastActivity && Date.now() - lastActivity > sessionTimeout) {
+    console.log('[AUTH] Session timeout:', { lastActivity, now: Date.now(), diff: Date.now() - lastActivity, timeout: sessionTimeout });
     req.session.destroy();
     return res.status(401).json({ error: 'Session expired' });
   }
