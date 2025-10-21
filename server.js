@@ -114,10 +114,11 @@ function requireAuth(req, res, next) {
   }
 
   // HIPAA Compliance: Check session timeout
-  const lastActivity = req.session.lastActivity || 0;
+  const lastActivity = req.session.lastActivity;
   const sessionTimeout = parseInt(process.env.SESSION_TIMEOUT) || 1800000;
 
-  if (Date.now() - lastActivity > sessionTimeout) {
+  // Only check timeout if lastActivity was previously set
+  if (lastActivity && Date.now() - lastActivity > sessionTimeout) {
     req.session.destroy();
     return res.status(401).json({ error: 'Session expired' });
   }
@@ -142,10 +143,11 @@ function requireAdmin(req, res, next) {
   }
 
   // Check session timeout
-  const lastActivity = req.session.lastActivity || 0;
+  const lastActivity = req.session.lastActivity;
   const sessionTimeout = parseInt(process.env.SESSION_TIMEOUT) || 1800000;
 
-  if (Date.now() - lastActivity > sessionTimeout) {
+  // Only check timeout if lastActivity was previously set
+  if (lastActivity && Date.now() - lastActivity > sessionTimeout) {
     req.session.destroy();
     return res.status(401).json({ error: 'Session expired' });
   }
